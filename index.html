@@ -163,7 +163,8 @@ function render() {
     const low = t.coverage < 25;
     const gaar = gaarRating(t.score, t.coverage);
     const li = document.createElement("li");
-    if (i < 3) li.className = `top top-${i + 1}`;
+    // Medals for the overall ranking only, not when ranking by one access need
+    if (i < 3 && currentCat === "all") li.className = `top top-${i + 1}`;
     const platformDisplay = row.platform.split(", ").map(p => `<span class="platform-tag">${p}</span>`).join("");
     li.innerHTML = `
       <a class="row-link" href="games/${gameSlug(row.name)}.html">
