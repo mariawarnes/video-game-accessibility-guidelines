@@ -1,5 +1,5 @@
 // Accessibility evidence for every scored game. This is the single source of truth:
-// scores.html ranks from it and each games/<slug>.html report page renders from it.
+// index.html (the scores page) ranks from it and each games/<slug>.html report page renders from it.
 // After adding a game, run: node tools/build-game-pages.mjs
 
 const criteria = [

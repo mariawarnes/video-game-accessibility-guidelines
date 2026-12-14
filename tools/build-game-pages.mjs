@@ -32,13 +32,13 @@ const page = g => `<!DOCTYPE html>
 
 <nav class="site" aria-label="Site">
   <ul>
-    <li><a href="../index.html">Guidelines</a></li>
-    <li><a href="../scores.html">Scores</a></li>
+    <li><a href="../index.html">Scores</a></li>
+    <li><a href="../guidelines.html">Guidelines</a></li>
   </ul>
 </nav>
 
 <main id="main" data-game="${gameSlug(g.name)}">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../scores.html">Scores</a> › <span aria-current="page">${esc(g.name)}</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Scores</a> › <span aria-current="page">${esc(g.name)}</span></nav>
   <div id="report"><noscript><p>This report needs JavaScript to show its evidence.</p></noscript></div>
 </main>
 
