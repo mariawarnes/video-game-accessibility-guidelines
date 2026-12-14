@@ -12,6 +12,9 @@ vm.createContext(ctx);
 vm.runInContext(readFileSync(new URL("data/games.js", root), "utf8") + "\nthis.games = games;", ctx);
 const { gameSlug } = createRequire(import.meta.url)("../js/scoring.js");
 
+// Where the site is published. Social media previews need full addresses.
+const SITE = "https://mariawarnes.github.io/video-game-accessibility-guidelines/";
+
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const page = g => `<!DOCTYPE html>
 <html lang="en-GB">
@@ -20,6 +23,16 @@ const page = g => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(g.name)} accessibility report – Video Game Accessibility Guidelines (VGAG)</title>
 <meta name="description" content="Evidence-based accessibility report for ${esc(g.name)}: score, rating and sourced status for each of the VGAG guidelines.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Video Game Accessibility Guidelines (VGAG)">
+<meta property="og:title" content="${esc(g.name)} accessibility report">
+<meta property="og:description" content="Score, rating and sourced status for each of the VGAG guidelines.">
+<meta property="og:url" content="${SITE}games/${gameSlug(g.name)}.html">
+<meta property="og:image" content="${SITE}img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Video Game Accessibility Guidelines: accessibility scores for popular games, showing the top three games with their score bars.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../css/scores.css">
 </head>
 <body>
