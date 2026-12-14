@@ -20,7 +20,7 @@ const criteria = [
 // motion controls; its PlayStation versions then don't get the Access controller rule.
 const platformRules = [
   { id: "3.9", s: "Y", platforms: ["Xbox", "Xbox One", "Xbox Series X|S"],
-    t: "Playable with the Xbox Adaptive Controller, which can perform every Xbox controller input (applies to every Xbox game)",
+    t: "Playable with the Xbox Adaptive Controller on Xbox One or Xbox Series X|S, which can perform every Xbox controller input (applies to every Xbox game played on those consoles, including backward-compatible ones; the controller doesn't work on the original Xbox)",
     source: ["Access-Ability: Motion controls on Xbox, accessibility pros and cons (Sep 2023)", "https://access-ability.uk/2023/09/29/motion-controls-on-xbox-accessibility-pros-and-cons/"] },
   { id: "3.9", s: "Y", platforms: ["PS4", "PS5", "PlayStation"], unless: "requiresTouchOrMotion",
     t: "Playable on PS5 with the PlayStation Access controller, as the game doesn't require touchpad swipes or motion controls (applies to every such PlayStation game)",
