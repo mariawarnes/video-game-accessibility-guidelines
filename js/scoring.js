@@ -1,4 +1,4 @@
-// Scoring shared by scores.html and the game report pages. Needs data/games.js first.
+// Scoring shared by index.html (the scores page) and the game report pages. Needs data/games.js first.
 
 const cats = [
   { id: "all", label: "Overall", prefix: null },

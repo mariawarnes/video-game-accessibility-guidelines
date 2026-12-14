@@ -26,7 +26,8 @@ a:hover { color: var(--blue-dark); }
 .skip:focus { left: 1rem; top: 1rem; z-index: 10; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-header.site { background: var(--blue); color: #fff; padding: 1.5rem 1.25rem; }
+/* Header text lines up with the 72rem column used by the navigation and footer */
+header.site { background: var(--blue); color: #fff; padding: 1.5rem max(1.25rem, calc((100% - 72rem) / 2 + 1.25rem)); }
 header.site p { margin: 0 0 .25rem; opacity: .9; }
 header.site h1 { margin: 0; font-size: 1.9rem; line-height: 1.25; }
 @media (prefers-color-scheme: dark) { header.site { background: #0b3a61; } }
@@ -35,12 +36,16 @@ nav.site { border-bottom: 1px solid var(--line); }
 nav.site ul { list-style: none; margin: 0 auto; padding: .6rem 1.25rem; display: flex; gap: 1.5rem; max-width: 72rem; }
 nav.site a[aria-current="page"] { font-weight: 700; text-decoration: none; color: var(--text); }
 
-main { max-width: 58rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+main { max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+/* Content starts on the same left edge as the header and navigation, at a readable width */
+main > * { max-width: 58rem; }
 h2 { font-size: 1.5rem; border-bottom: 2px solid var(--blue); padding-bottom: .35rem; margin-top: 2.5rem; }
 
 .notice { border-left: 4px solid var(--blue); background: var(--panel); padding: .8rem 1.1rem; margin: 1rem 0; }
 .notice p, .notice ul { margin: .3rem 0; }
 .notice ul { padding-left: 1.25rem; }
+details.notice summary { cursor: pointer; font-weight: 700; }
+details.notice[open] summary { margin-bottom: .4rem; }
 
 fieldset.filter { border: 1px solid var(--line); padding: .8rem 1rem 1rem; margin: 1.25rem 0; }
 fieldset.filter legend { font-weight: 700; padding: 0 .3rem; }
@@ -70,6 +75,21 @@ ol.chart .row-link:hover, ol.chart .row-link:focus-visible { background: var(--p
   ol.chart .cov { grid-column: 2 / 4; grid-row: 3; text-align: left; }
 }
 .rank { color: var(--muted); text-align: right; }
+
+/* Top three in the current ranking: medal badge, tinted row, coloured edge */
+ol.chart li.top { background: var(--panel); box-shadow: inset 5px 0 0 var(--medal); }
+ol.chart li.top .row-link { padding-block: .6rem; }
+ol.chart li.top .row-link:hover, ol.chart li.top .row-link:focus-visible { background: var(--bg); }
+ol.chart li.top .rank {
+  justify-self: end; display: inline-grid; place-items: center;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: var(--medal); color: #1a1a1a; font-weight: 800;
+}
+ol.chart li.top .name { font-size: 1.1rem; }
+ol.chart li.top .score { font-size: 1.2rem; }
+.top-1 { --medal: #f2c94c; }
+.top-2 { --medal: #c5ced6; }
+.top-3 { --medal: #e0a272; }
 .name { font-weight: 600; }
 .platform-tag { display: inline-block; font-size: .72rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 .35rem; margin-left: .35rem; vertical-align: 1px; white-space: nowrap; }
 .platforms-line { color: var(--muted); font-size: .95rem; }

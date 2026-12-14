@@ -5,7 +5,7 @@ const CATEGORY_NAMES = {
   "1": "Vision", "2": "Hearing", "3": "Motor", "4": "Motion sickness", "5": "Photosensitivity",
   "6": "Cognitive", "7": "Difficulty", "8": "Social and communication", "9": "Before and around the game"
 };
-const guidelineLink = id => `../index.html#sc-${id.replace(".", "-")}`;
+const guidelineLink = id => `../guidelines.html#sc-${id.replace(".", "-")}`;
 const platformTags = list => list.map(p => `<span class="platform-tag">${esc(p)}</span>`).join("");
 const gaarBadge = g => g.cls ? `<span class="gaar ${g.cls}">${g.tier}</span>` : "";
 
