@@ -14,6 +14,19 @@ const criteria = [
   ["9.1","First launch"],["9.2","Documentation"],["9.3","Support"]
 ];
 
+// Evidence that follows from the platform itself, added to every matching platform version.
+// A game's own evidence tagged for that platform (`on`) takes precedence over a rule.
+// Set `requiresTouchOrMotion: true` on a game that can't be played without touchpad swipes or
+// motion controls; its PlayStation versions then don't get the Access controller rule.
+const platformRules = [
+  { id: "3.9", s: "Y", platforms: ["Xbox", "Xbox One", "Xbox Series X|S"],
+    t: "Playable with the Xbox Adaptive Controller on Xbox One or Xbox Series X|S, which can perform every Xbox controller input (applies to every Xbox game played on those consoles, including backward-compatible ones; the controller doesn't work on the original Xbox)",
+    source: ["Access-Ability: Motion controls on Xbox, accessibility pros and cons (Sep 2023)", "https://access-ability.uk/2023/09/29/motion-controls-on-xbox-accessibility-pros-and-cons/"] },
+  { id: "3.9", s: "Y", platforms: ["PS4", "PS5", "PlayStation"], unless: "requiresTouchOrMotion",
+    t: "Playable on PS5 with the PlayStation Access controller, as the game doesn't require touchpad swipes or motion controls (applies to every such PlayStation game)",
+    source: ["Access-Ability: PlayStation Access controller review (Dec 2023)", "https://access-ability.uk/2023/12/04/playstation-access-controller-review/"] }
+];
+
 // Each evidence record: {id, s: status, t: evidence text, src: sourceIndex, on?: platform}.
 // `on` restricts a record to one platform's row; omit it when a source doesn't say which
 // platform it covers, and the record applies to every platform version of that game.
