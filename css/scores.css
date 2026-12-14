@@ -72,6 +72,21 @@ ol.chart .row-link:hover, ol.chart .row-link:focus-visible { background: var(--p
   ol.chart .cov { grid-column: 2 / 4; grid-row: 3; text-align: left; }
 }
 .rank { color: var(--muted); text-align: right; }
+
+/* Top three in the current ranking: medal badge, tinted row, coloured edge */
+ol.chart li.top { background: var(--panel); box-shadow: inset 5px 0 0 var(--medal); }
+ol.chart li.top .row-link { padding-block: .6rem; }
+ol.chart li.top .row-link:hover, ol.chart li.top .row-link:focus-visible { background: var(--bg); }
+ol.chart li.top .rank {
+  justify-self: end; display: inline-grid; place-items: center;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: var(--medal); color: #1a1a1a; font-weight: 800;
+}
+ol.chart li.top .name { font-size: 1.1rem; }
+ol.chart li.top .score { font-size: 1.2rem; }
+.top-1 { --medal: #f2c94c; }
+.top-2 { --medal: #c5ced6; }
+.top-3 { --medal: #e0a272; }
 .name { font-weight: 600; }
 .platform-tag { display: inline-block; font-size: .72rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 .35rem; margin-left: .35rem; vertical-align: 1px; white-space: nowrap; }
 .platforms-line { color: var(--muted); font-size: .95rem; }
