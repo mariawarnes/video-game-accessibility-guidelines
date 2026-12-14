@@ -58,8 +58,15 @@ function entriesFor(game, id) {
   const specific = game.e.filter(r => r.id === id && r.on);
   const covered = specific.map(r => r.on);
   const rest = game.platforms.filter(p => !covered.includes(p));
+  // Platform-specific records saying the same thing share a row.
   // A platform tag that matches none of the game's platforms never counts towards a score.
-  const out = specific.map(r => ({ rec: r, platforms: [r.on], unscored: !game.platforms.includes(r.on) }));
+  const out = [];
+  specific.forEach(r => {
+    const unscored = !game.platforms.includes(r.on);
+    const same = out.find(o => !o.unscored && !unscored && o.rec.s === r.s && o.rec.t === r.t && o.rec.src === r.src);
+    if (same) same.platforms.push(r.on);
+    else out.push({ rec: r, platforms: [r.on], unscored });
+  });
   if (rest.length) out.unshift({ rec: general || null, platforms: rest, rest: specific.length > 0 });
   return out;
 }
@@ -98,9 +105,10 @@ function sourcesSection(game) {
 
 function renderReport() {
   const main = document.getElementById("main");
-  const game = games.find(g => gameSlug(g.name) === main.dataset.game);
+  const found = games.find(g => gameSlug(g.name) === main.dataset.game);
+  const game = found && expandGame(found);
   const out = document.getElementById("report");
-  if (!game) { out.innerHTML = "<p>This game isn't in the scores data.</p>"; return; }
+  if (!found) { out.innerHTML = "<p>This game isn't in the scores data.</p>"; return; }
 
   const groups = platformGroups(game);
   out.innerHTML = `

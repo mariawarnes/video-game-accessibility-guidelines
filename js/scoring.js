@@ -8,6 +8,21 @@ const cats = [
 ];
 const STATUS = { Y: "Met", P: "Partial", N: "Missing", U: "Unknown", NA: "Not applicable" };
 
+// A game with its platform rules (data/games.js) added as platform-specific evidence.
+// The rule's source is appended to the game's sources.
+function expandGame(g) {
+  const e = [...g.e], sources = [...g.sources];
+  platformRules.forEach(rule => {
+    if (rule.unless && g[rule.unless]) return;
+    const plats = g.platforms.filter(p => rule.platforms.includes(p) && !g.e.some(r => r.id === rule.id && r.on === p));
+    if (!plats.length) return;
+    let src = sources.findIndex(([, url]) => url === rule.source[1]);
+    if (src < 0) { src = sources.length; sources.push(rule.source); }
+    plats.forEach(p => e.push({ id: rule.id, s: rule.s, t: rule.t, src, on: p, rule: true }));
+  });
+  return { ...g, e, sources };
+}
+
 // One row per platform version. A record with `on` overrides the general record for that platform.
 function platformRow(g, p) {
   const byId = {};
@@ -16,7 +31,7 @@ function platformRow(g, p) {
   return { name: g.name, platform: p, sources: g.sources, e: byId };
 }
 function buildRows(gameList) {
-  return gameList.flatMap(g => g.platforms.map(p => platformRow(g, p)));
+  return gameList.map(expandGame).flatMap(g => g.platforms.map(p => platformRow(g, p)));
 }
 
 function inCat(id, cat) { return cat === "all" || id.split(".")[0] === cat; }
