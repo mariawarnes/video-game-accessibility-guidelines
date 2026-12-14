@@ -27,6 +27,7 @@ const platformRules = [
     source: ["Access-Ability: PlayStation Access controller review (Dec 2023)", "https://access-ability.uk/2023/12/04/playstation-access-controller-review/"] }
 ];
 
+// `aka` lists a game's former names. Their old report page addresses forward to the current one.
 // Each evidence record: {id, s: status, t: evidence text, src: sourceIndex, on?: platform}.
 // `on` restricts a record to one platform's row; omit it when a source doesn't say which
 // platform it covers, and the record applies to every platform version of that game.
@@ -540,7 +541,7 @@ const games = [
     {id:"4.1", s:"Y", t:"Top-down view with a mostly static background", src:0},
     {id:"8.2", s:"Y", t:"Chat filtering available", src:0}
   ]},
-{ name: "Grand Theft Auto V",
+{ name: "Grand Theft Auto 5", aka: ["Grand Theft Auto V"],
   platforms: ["PC", "PS4", "PS5", "Xbox One"],
   sources: [
     ["Family Gaming Database: GTA V (c. 2024)", "https://www.familygamingdatabase.com/accessibility/Grand+Theft+Auto+V"],
@@ -626,7 +627,7 @@ const games = [
     {id:"9.2", s:"Y", t:"Official, detailed accessibility page", src:0},
     {id:"9.3", s:"P", t:"Audio cue glossary for blind/partially-sighted players and recap of original 2018 God of War, but documentation is 'bare bones' (Access-Ability review)", src:2}
   ]},
-{ name: "The Last of Us Part II",
+{ name: "The Last of Us Part 2", aka: ["The Last of Us Part II"],
   platforms: ["PS4", "PS5", "PC"],
   sources: [
     ["PlayStation: The Last of Us Part II accessibility", "https://www.playstation.com/en-us/games/the-last-of-us-part-ii/accessibility/"],
@@ -687,7 +688,7 @@ const games = [
     {id:"9.2", s:"Y", t:"Official, detailed accessibility page", src:0},
     {id:"9.3", s:"Y", t:"Accessible support: official PlayStation accessibility documentation and AbleGamers award for 'Second Channel' (multiple information access methods)", src:1}
   ]},
-{ name: "Grand Theft Auto VI",
+{ name: "Grand Theft Auto 6", aka: ["Grand Theft Auto VI"],
   platforms: ["PS5", "Xbox Series X|S"],
   sources: [
     ["Rockstar Support: Grand Theft Auto VI Accessibility Features (updated 23 Nov 2026)", "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features"],
@@ -754,6 +755,6 @@ const notes = {
   "Genshin Impact": "Sources found are from 2021 and c. 2022. Genshin has changed a lot since as a live-service game, so treat these as historical.",
   "PUBG: Battlegrounds": "The visual-feedback and text-chat findings are from a 2020 thesis and may be outdated. Family Gaming Database explicitly documents no remapping, subtitles, or difficulty options as of its last check — that's an unconfirmed gap, not a verified Missing, so it's left Unknown.",
   "World of Warcraft": "Some blind and low-vision players report that Midnight's addon restrictions (2025–2026) removed third-party accessibility addons they relied on. This hasn't been formally reviewed, so it isn't scored — treat the built-in replacements above as unverified against what they replace.",
-  "Grand Theft Auto VI": "The Access-Ability launch review (24 Nov 2026), which consulted blind player SightlessKombat, found GTA VI not playable by sightless blind players without sighted assistance: menus and story are accessible, but lock-on, Auto Drive and the lack of navigation assist fall short.",
+  "Grand Theft Auto 6": "The Access-Ability launch review (24 Nov 2026), which consulted blind player SightlessKombat, found GTA 6 not playable by sightless blind players without sighted assistance: menus and story are accessible, but lock-on, Auto Drive and the lack of navigation assist fall short.",
   "Apex Legends": "EA has announced Apex Legends stops being playable on the original Nintendo Switch from August 2026 (Season 30); the Switch score reflects the game as it existed before then."
 };
