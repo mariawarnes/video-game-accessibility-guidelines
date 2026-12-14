@@ -1,0 +1,66 @@
+// Writes games/<slug>.html, one report page per game in data/games.js.
+// The pages are thin shells: js/game-report.js renders the evidence from data/games.js,
+// so editing evidence needs no rebuild. Run this only after adding, renaming or removing a game:
+//   node tools/build-game-pages.mjs
+import { readFileSync, writeFileSync, readdirSync, unlinkSync } from "node:fs";
+import { createRequire } from "node:module";
+import vm from "node:vm";
+
+const root = new URL("..", import.meta.url);
+const ctx = {};
+vm.createContext(ctx);
+vm.runInContext(readFileSync(new URL("data/games.js", root), "utf8") + "\nthis.games = games;", ctx);
+const { gameSlug } = createRequire(import.meta.url)("../js/scoring.js");
+
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const page = g => `<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(g.name)} accessibility report – Video Game Accessibility Guidelines (VGAG)</title>
+<meta name="description" content="Evidence-based accessibility report for ${esc(g.name)}: score, rating and sourced status for each of the VGAG guidelines.">
+<link rel="stylesheet" href="../css/scores.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <p>Video Game Accessibility Guidelines (VGAG)</p>
+  <h1>${esc(g.name)}: accessibility report</h1>
+</header>
+
+<nav class="site" aria-label="Site">
+  <ul>
+    <li><a href="../index.html">Guidelines</a></li>
+    <li><a href="../scores.html">Scores</a></li>
+  </ul>
+</nav>
+
+<main id="main" data-game="${gameSlug(g.name)}">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../scores.html">Scores</a> › <span aria-current="page">${esc(g.name)}</span></nav>
+  <div id="report"><noscript><p>This report needs JavaScript to show its evidence.</p></noscript></div>
+</main>
+
+<footer>
+  <p>Found a mistake or a newer source? Statuses should change only when there's evidence.</p>
+</footer>
+
+<script src="../data/games.js"></script>
+<script src="../js/scoring.js"></script>
+<script src="../js/game-report.js"></script>
+</body>
+</html>
+`;
+
+const wanted = new Set();
+for (const g of ctx.games) {
+  const file = gameSlug(g.name) + ".html";
+  if (wanted.has(file)) throw new Error(`Two games share the page ${file}`);
+  wanted.add(file);
+  writeFileSync(new URL("games/" + file, root), page(g));
+}
+for (const f of readdirSync(new URL("games/", root))) {
+  if (f.endsWith(".html") && !wanted.has(f)) { unlinkSync(new URL("games/" + f, root)); console.log("removed games/" + f); }
+}
+console.log(`wrote ${wanted.size} game pages`);
