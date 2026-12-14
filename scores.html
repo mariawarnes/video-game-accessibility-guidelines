@@ -67,9 +67,6 @@
   <p id="status" class="sr" aria-live="polite"></p>
   <ol class="chart" id="chart" aria-labelledby="h-ranking"></ol>
 
-  <h2 id="h-reports">Game reports</h2>
-  <p>Each game has its own report page with every status, its evidence and its source.</p>
-  <ul class="game-list" id="reports"></ul>
 </main>
 
 <footer>
@@ -185,11 +182,6 @@ function render() {
   document.getElementById("status").textContent =
     `Ranked by ${catLabel}. Top: ${combined[0].row.name} (${combined[0].row.platform.split(",")[0].trim()}), verified score ${combined[0].t.score}.`;
 }
-
-// Report pages, A–Z
-document.getElementById("reports").innerHTML = [...games]
-  .sort((a, b) => a.name.localeCompare(b.name))
-  .map(g => `<li><a href="games/${gameSlug(g.name)}.html">${esc(g.name)}</a></li>`).join("");
 
 // Old links went to scores.html#game-<name>-<platform>; send them to the game's report.
 (function redirectOldEvidenceLink() {

@@ -110,5 +110,3 @@ nav.crumbs { font-size: .95rem; color: var(--muted); margin-bottom: 1rem; }
 h3 { font-size: 1.15rem; margin: 1.75rem 0 .25rem; }
 .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .muted { color: var(--muted); font-size: .9em; }
-ul.game-list { columns: 2 16rem; padding-left: 1.25rem; }
-ul.game-list li { margin: .15rem 0; }
