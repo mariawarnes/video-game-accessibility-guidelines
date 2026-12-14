@@ -64,13 +64,13 @@ fieldset.filter legend { font-weight: 700; padding: 0 .3rem; }
 ol.chart { list-style: none; margin: 0; padding: 0; }
 ol.chart li { border-bottom: 1px solid var(--line); }
 ol.chart .row-link {
-  display: grid; grid-template-columns: 2rem 13rem 1fr 4rem 5.5rem;
+  display: grid; grid-template-columns: 2.75rem 13rem 1fr 4rem 5.5rem;
   align-items: center; gap: .6rem; padding: .35rem 0;
   color: inherit; text-decoration: none; cursor: pointer;
 }
 ol.chart .row-link:hover, ol.chart .row-link:focus-visible { background: var(--panel); }
 @media (max-width: 44rem) {
-  ol.chart .row-link { grid-template-columns: 1.75rem 1fr 3.5rem; }
+  ol.chart .row-link { grid-template-columns: 2.75rem 1fr 3.5rem; }
   ol.chart .track { grid-column: 2 / 4; grid-row: 2; }
   ol.chart .cov { grid-column: 2 / 4; grid-row: 3; text-align: left; }
 }
