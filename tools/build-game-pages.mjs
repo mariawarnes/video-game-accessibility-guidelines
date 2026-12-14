@@ -53,6 +53,11 @@ const page = g => `<!DOCTYPE html>
 </html>
 `;
 
+// Evidence tagged for a platform the game doesn't list would never count towards a score.
+const untagged = ctx.games.flatMap(g => g.e.filter(r => r.on && !g.platforms.includes(r.on))
+  .map(r => `${g.name} ${r.id}: on:"${r.on}" is not one of ${g.platforms.join(", ")}`));
+if (untagged.length) throw new Error("Evidence for an unlisted platform:\n" + untagged.join("\n"));
+
 const wanted = new Set();
 for (const g of ctx.games) {
   const file = gameSlug(g.name) + ".html";
