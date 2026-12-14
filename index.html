@@ -50,7 +50,8 @@
   header.site {
     background: var(--blue);
     color: #fff;
-    padding: 1.5rem 1.25rem;
+    /* Header text lines up with the 72rem column used by the navigation and footer */
+    padding: 1.5rem max(1.25rem, calc((100% - 72rem) / 2 + 1.25rem));
   }
   header.site p { margin: 0 0 .25rem; opacity: .9; }
   header.site h1 { margin: 0; font-size: 1.9rem; line-height: 1.25; }
