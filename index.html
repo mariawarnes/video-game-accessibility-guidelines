@@ -40,7 +40,7 @@
 
     <p><strong>Game Accessibility Ratings (GAAR)</strong></p>
     <ul>
-      <li><strong>AAA (Exemplary)</strong> — Score 80+, Coverage 90%+. Gold-standard accessibility; industry benchmark. Examples: The Last of Us Part II (96/100, 100%), God of War Ragnarök (81–83/100, 100%).</li>
+      <li><strong>AAA (Exemplary)</strong> — Score 80+, Coverage 90%+. Gold-standard accessibility; industry benchmark. Examples: The Last of Us Part 2 (96/100, 100%), God of War Ragnarök (81–83/100, 100%).</li>
       <li><strong>AA (Highly Accessible)</strong> — Score 60+, Coverage 70%+. Strong accessibility across multiple dimensions; recommended tier. Example: Call of Duty: Black Ops 7 (76/100, 88%).</li>
       <li><strong>A (Accessible Basics)</strong> — Score 40+, Coverage 40%+. Foundation-level accessibility; playable with barriers. Most gaps are documented.</li>
     </ul>
@@ -193,8 +193,9 @@ function render() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (!id || document.getElementById(id)) return;
   if (id.startsWith("game-")) {
-    const row = rows.find(r => "game-" + slug(r.name) + "-" + slug(r.platform) === id);
-    if (row) location.replace("games/" + gameSlug(row.name) + ".html");
+    const game = games.find(g => g.platforms.some(p =>
+      [g.name, ...(g.aka || [])].some(n => "game-" + slug(n) + "-" + slug(p) === id)));
+    if (game) location.replace("games/" + gameSlug(game.name) + ".html");
   } else {
     location.replace("guidelines.html" + location.hash);
   }

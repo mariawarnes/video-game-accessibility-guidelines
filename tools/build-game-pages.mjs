@@ -65,7 +65,31 @@ for (const g of ctx.games) {
   wanted.add(file);
   writeFileSync(new URL("games/" + file, root), page(g));
 }
+// A former name's address forwards to the game's current page.
+const moved = (g, file) => `<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Moved: ${esc(g.name)} accessibility report</title>
+<script>location.replace(${JSON.stringify(file)} + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=${file}">
+<link rel="canonical" href="${file}">
+</head>
+<body>
+<p>This report has moved: <a href="${file}">${esc(g.name)} accessibility report</a>.</p>
+</body>
+</html>
+`;
+for (const g of ctx.games) {
+  for (const old of g.aka || []) {
+    const file = gameSlug(old) + ".html";
+    if (wanted.has(file)) throw new Error(`${old} (former name of ${g.name}) clashes with games/${file}`);
+    wanted.add(file);
+    writeFileSync(new URL("games/" + file, root), moved(g, gameSlug(g.name) + ".html"));
+  }
+}
 for (const f of readdirSync(new URL("games/", root))) {
   if (f.endsWith(".html") && !wanted.has(f)) { unlinkSync(new URL("games/" + f, root)); console.log("removed games/" + f); }
 }
-console.log(`wrote ${wanted.size} game pages`);
+const forwards = ctx.games.reduce((n, g) => n + (g.aka || []).length, 0);
+console.log(`wrote ${wanted.size - forwards} game pages and ${forwards} forwarding pages`);
